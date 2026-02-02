@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-300">
+
+
+    <div class="p-7 max-w-md border-2 bg-white rounded-xl w-fit  mt-[50px] mx-auto">
+        <div class=" ">
+            <h1 class="font-bold text-2xl mx-auto w-fit " >⛅ Weather App (Axios)</h1>
+            <input id="cityname" placeholder="CityName" class="uppercase rounded outline-none block bg-blue-200 px-2 p-1  w-full my-3" type="text">
+            <button onclick="fetchweather()" class="text-white bg-blue-600 w-full py-1 font-semibold rounded hover:text-blue-800 hover:bg-blue-300  focus:bg-blue-700 focus:text-white" >Get Weather</button>
+        </div>
+
+        <h1 class="text-xl my-2 font-semibold w-fit mx-auto " id="place">City, Country</h1>
+        <div id="icon" class="w-[15%] mx-auto my-4 rounded-xl">
+        <img  class=""  src="https://img.freepik.com/free-icon/3d-cloudy-sun-rain-icon-know-weather-application-web_494516-2102.jpg" alt="Weather Icon" alt="">
+    </div>
+
+
+        <p id="temp" class="text-2xl w-fit mx-auto justify-center mb-1">Temp°C - condition</p>
+        <p id="feels" class="text-xl w-fit mx-auto justify-center opacity-80">Feels like: temp°C</p>
+        <p id="time" class="text-lg w-fit mx-auto justify-center mt-3 opacity-50">Local time: yyyy-mm-dd 24:00</p>
+
+            
+
+    </div>
+    
+
+    
+
+    <script>
+
+   async function fetchweather() {
+
+    const city= document.getElementById('cityname').value;
+    console.log(city);
+
+    try{
+        const res = await fetch(`http://api.weatherapi.com/v1/current.json?key=43f4528e885f40b1a5085256250904&q=${city}&aqi=no`)
+        
+        const data = await res.json()
+        console.log(data);
+    
+        const place = data.location.name
+        const country = data.location.country
+
+        document.getElementById('place').innerHTML=`${place}, ${country}` 
+        
+         const icon = data.current.condition.icon
+         console.log(icon);
+         
+        
+
+         document.getElementById('icon').innerHTML=`<img src='${icon}'>`
+
+
+        const temp = data.current.temp_c
+        const part = data.current.condition.text
+
+        document.getElementById('temp').innerHTML=`${temp}, ${part}`
+
+        const feel = data.current.feelslike_c
+
+        document.getElementById('feels').innerHTML=`<label>Feels like: ${feel}°C </label>`
+
+        const time = data.location.localtime
+
+        document.getElementById('time').innerHTML=`<label>Local time: ${time}`
+
+
+
+        console.log(place);
+
+
+        
+     
+        
+    }catch(error){
+        console.log(error);
+        
+    }
+
+    
+   }
+    </script>
+</body>
+</html>
